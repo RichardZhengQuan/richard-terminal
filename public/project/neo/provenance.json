@@ -23,11 +23,12 @@
     "assets/portraits/girl.webp": "6cf642e2f0c6a247a2da839299196faa790a7d093e5c0a770303ce58eec5c3b1",
     "assets/portraits/robot.webp": "3d5d00ab72ab30b970284a0cbcde85d8057ec9166ac4fe18ca8c3f729c54d485",
     "favicon.svg": "0fed1361b5bfe79174426167767f9b71066221be1a7c60c8bb7705f1eb8e9de1",
-    "index.html": "719880dc8d2792a596c3b586570f355e0f51b977f95d72080ea27435966b0cad",
+    "index.html": "2ca22c271dd728ff58368139dca232a0eeff3ce658cdf5dc7e17c7c952d573fc",
     "main.js": "dbd2b56322defaa89e1b0ff06dc2e900b8e3d69d9f29fc9326b232b138b85b8d",
     "styles.css": "9e0e720b991c5589facc208a808b292c2568b3f7bd6a7091894ee3666ff64cfc"
   },
   "hosting_adjustments": {
-    "2026-10-29": "Added VibeLoft telemetry to the public NEO homepage only; original NEO application source is unchanged."
+    "2026-10-29": "Added VibeLoft telemetry to the public NEO homepage only; original NEO application source is unchanged.",
+    "2026-11-12": "Removed VibeLoft telemetry from the hosted portfolio copy during the security response; upstream NEO source is unchanged."
   }
 }
