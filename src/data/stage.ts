@@ -13,6 +13,7 @@ export const projectCategories: Record<Language, string>[] = [
   { en: "MACOS · AI UTILITY", zh: "MACOS · AI 工具" },
   { en: "EDUCATION · ENGLISH", zh: "教育 · 英语" },
   { en: "WEB · CREATIVE EXPERIMENT", zh: "WEB · 创意实验" },
+  { en: "WRITING · FICTION", zh: "写作 · 小说" },
 ];
 
 export const stageCopy = {
