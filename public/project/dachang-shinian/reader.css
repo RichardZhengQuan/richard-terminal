@@ -1,0 +1,50 @@
+:root {
+  color-scheme: light dark;
+  --paper: #f8f5ef;
+  --ink: #29251f;
+  --quiet: #625a50;
+  --line: #d9d1c5;
+  --accent: #8a3827;
+  font-family: system-ui, sans-serif;
+  scroll-padding-top: 24px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #211d19; --ink: #efe8dc; --quiet: #c1b6a8; --line: #54473c; --accent: #edab99; }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+a { color: var(--accent); text-underline-offset: 0.24em; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+.book-header, main { width: min(100% - 48px, 680px); margin-inline: auto; }
+.book-header { padding-top: clamp(24px, 6vw, 54px); }
+.book-tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 0.875rem; }
+summary { cursor: pointer; color: var(--accent); }
+details[open] { flex: 1 0 100%; order: 1; }
+.chapter-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 16px; padding-block: 14px; }
+.chapter-links strong { grid-column: 1 / -1; margin-top: 6px; color: var(--quiet); }
+.chapter-links a { padding-block: 5px; }
+
+h1, .part, article h3, article p { font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", serif; }
+h1 { font-size: clamp(2.5rem, 8vw, 4rem); letter-spacing: .12em; font-weight: 600; margin: .65em 0 .15em; }
+.edition { font-size: .875rem; color: var(--quiet); }
+.part { margin-top: 2.2rem; padding-top: 2rem; border-top: 1px solid var(--line); font-size: 1.125rem; font-weight: 600; color: var(--quiet); }
+article { padding-bottom: 1.5rem; }
+article + article { border-top: 1px solid var(--line); padding-top: 1rem; }
+article h3 { font-size: 1.625rem; font-weight: 600; margin: 1.25rem 0 1.1rem; }
+article p { font-size: 1.2rem; line-height: 2; margin: 0 0 1em; overflow-wrap: anywhere; }
+.book-end { padding: 2rem 0 3rem; }
+
+@media (max-width: 520px) {
+  .book-header, main { width: calc(100% - 36px); }
+  .chapter-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  article p { font-size: 1.125rem; }
+}
+
+@media print {
+  .book-tools, .book-end { display: none; }
+  article { break-before: page; }
+  article:first-of-type { break-before: auto; }
+}

@@ -41,7 +41,7 @@
   min-width: 0; width: 100%; overflow: hidden;
   color: var(--work-ink); background: rgb(var(--work-surface));
   border: 1px solid var(--work-line); border-radius: 14px;
-  padding: 24px;
+  padding: 24px; scroll-margin-top: var(--header-clearance);
 }
 .work-feature { padding: clamp(28px, 4vw, 44px); box-shadow: var(--shadow-sm); gap: 32px; }
 /* All art is full bleed, including app icons: no inset dark squares. */

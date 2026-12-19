@@ -44,17 +44,20 @@ function JourneyArtwork({ kind }: { kind: ArtworkKind }) {
 function ProductCard({ project, model, featured = false }: { project: TimelineEntry; model: ResumeModel; featured?: boolean }) {
   const art = projectArt[project.id];
   const destination = project.url ?? project.source;
-  return <article className={`${featured ? "work-feature" : "work-card"}${art?.darkArtwork ? " work-art-dark" : ""}`} aria-label={project.title}>
+  const internal = destination?.startsWith("/");
+  const target = internal ? undefined : "_blank";
+  const rel = internal ? undefined : "noopener noreferrer";
+  return <article id={project.id} className={`${featured ? "work-feature" : "work-card"}${art?.darkArtwork ? " work-art-dark" : ""}`} aria-label={project.title}>
     {art && <img className="work-background" src={art.background} alt="" loading={featured ? "eager" : "lazy"} decoding="async" />}
     <div className="work-card-top">
       {art && <span className="work-icon">{art.icon ? <img src={art.icon} alt="" width="28" height="28" loading="lazy" decoding="async" /> : <span aria-hidden="true">{art.mark}</span>}</span>}
       {featured && <span className="work-eyebrow">{model.language === "zh" ? "核心项目" : "Featured project"}</span>}
     </div>
     <div className="work-card-copy">
-      <h3 title={project.title}>{destination ? <a href={destination} target="_blank" rel="noopener noreferrer">{project.title}</a> : project.title}</h3>
+      <h3 title={project.title}>{destination ? <a href={destination} target={target} rel={rel}>{project.title}</a> : project.title}</h3>
       <p className="work-summary">{project.summary}</p>
       <div className="history-links">
-        {project.url && <a href={project.url} target="_blank" rel="noopener noreferrer">{model.labels.visitProject}</a>}
+        {project.url && <a href={project.url} target={target} rel={rel}>{project.urlLabel ?? model.labels.visitProject}</a>}
         {project.source && <a href={project.source} target="_blank" rel="noopener noreferrer">{model.labels.viewSource}</a>}
       </div>
     </div>

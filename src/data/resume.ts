@@ -17,6 +17,7 @@ export interface TimelineEntry {
   highlights?: string[];
   tags?: string[];
   url?: string;
+  urlLabel?: string;
   source?: string;
   layout?: TimelineLayout;
   images?: string[];
@@ -99,6 +100,7 @@ const projectIds = [
   "kechia",
   "iris-english",
   "a-little-theatre",
+  "dachang-shinian",
 ];
 
 const copy = {
@@ -276,6 +278,7 @@ export function getResume(language: Language): ResumeModel {
     summary: project.name === "A Little Theatre" ? c.portfolioDescription : project.description[language],
     tags: projectCategories[index]?.[language].split(" · ") ?? [],
     url: "website" in project ? project.website : undefined,
+    urlLabel: "websiteLabel" in project ? project.websiteLabel?.[language] : undefined,
     source: "github" in project ? project.github : undefined,
     layout: index < 2 ? "picture" : index === 6 || index === 7 ? "icon" : "full",
   }));

@@ -6,6 +6,7 @@ export type Project = {
   name: string;
   description: LocalizedText;
   website?: string;
+  websiteLabel?: LocalizedText;
   github?: string;
 };
 
@@ -122,6 +123,15 @@ export const profile = {
       description: {
         en: "A bilingual personal showcase with page-by-page project transitions. The portfolio you’re exploring right now.",
         zh: "一个双语个人作品集，以逐页翻动的方式展示项目。就是你现在正在浏览的这个网站。",
+      },
+    },
+    {
+      name: "大厂十年",
+      website: "/project/dachang-shinian/",
+      websiteLabel: { en: "Read the novel", zh: "阅读小说" },
+      description: {
+        en: "A Chinese-language ensemble novel set mainly in Beijing, following a decade of working life from the internet boom to the rise of AI companies.",
+        zh: "一部以北京为主场的中文群像小说，写一群人在互联网大厂兴衰与 AI 公司兴起之间走过的十年。",
       },
     },
   ],
